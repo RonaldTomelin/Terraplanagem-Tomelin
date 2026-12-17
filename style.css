@@ -1,0 +1,778 @@
+/* Cores, fontes e largura principal */
+:root {
+  --ink:#171b1d;
+  --ink-2:#202629;
+  --muted:#a8afb0;
+  --paper:#f4f3ef;
+  --orange:#f7a928;
+  --orange-2:#e89415;
+  --white:#fff;
+  --max:1160px;
+}
+/* Estilos base e elementos comuns */
+* {
+  box-sizing:border-box;
+}
+html {
+  scroll-behavior:smooth;
+}
+body {
+  margin:0;
+  background:var(--paper);
+  color:var(--ink);
+  font-family:"DM Sans",Arial,sans-serif;
+}
+a {
+  color:inherit;
+  text-decoration:none;
+}
+img {
+  display:block;
+  max-width:100%;
+}
+.container {
+  width:min(var(--max),calc(100% - 48px));
+  margin-inline:auto;
+}
+/* Cabeçalho e navegação */
+.topbar {
+  height:82px;
+  background:rgba(23,27,29,.97);
+  color:#fff;
+  display:flex;
+  align-items:center;
+  position:absolute;
+  inset:0 0 auto;
+  z-index:5;
+  border-bottom:1px solid rgba(255,255,255,.12);
+}
+.nav {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:30px;
+}
+.brand {
+  display:flex;
+  align-items:center;
+  gap:12px;
+}
+.brand img {
+  width:66px;
+  height:59px;
+  object-fit:contain;
+  flex:0 0 auto;
+  background:transparent;
+}
+.brand span {
+  font:800 16px Manrope,sans-serif;
+  letter-spacing:.02em;
+  line-height:1.15;
+}
+.brand small {
+  display:block;
+  color:var(--orange);
+  font-size:10px;
+  letter-spacing:.16em;
+  margin-top:4px;
+}
+.links {
+  display:flex;
+  gap:30px;
+  align-items:center;
+  color:#d8dcda;
+  font-size:13px;
+  font-weight:600;
+}
+.links a:hover {
+  color:var(--orange);
+}
+.nav-cta,.button {
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:10px;
+  background:var(--orange);
+  color:#181b1d;
+  border-radius:5px;
+  padding:14px 19px;
+  font-weight:800;
+  font-size:13px;
+  transition:.2s;
+}
+.nav-cta:hover,.button:hover {
+  background:#ffc45d;
+  transform:translateY(-1px);
+}
+/* Seção inicial (hero) */
+.hero {
+  min-height:720px;
+  height:min(850px,100svh);
+  position:relative;
+  display:flex;
+  align-items:center;
+  color:#fff;
+  background:#283033 url('assets/obra.png') center 54%/cover no-repeat;
+}
+.hero:before {
+  content:"";
+  position:absolute;
+  inset:0;
+  background:linear-gradient(90deg,rgba(15,19,20,.91) 0%,rgba(15,19,20,.75) 42%,rgba(15,19,20,.17) 100%),linear-gradient(0deg,rgba(15,19,20,.35),transparent 38%);
+}
+.hero-content {
+  position:relative;
+  padding-top:92px;
+  max-width:750px;
+}
+.eyebrow {
+  display:flex;
+  align-items:center;
+  gap:11px;
+  color:var(--orange);
+  font-size:11px;
+  letter-spacing:.19em;
+  font-weight:800;
+  text-transform:uppercase;
+}
+.eyebrow:before {
+  content:"";
+  width:32px;
+  height:2px;
+  background:var(--orange);
+}
+/* Estilos base e elementos comuns */
+h1,h2,h3,p {
+  margin-top:0;
+}
+/* Seção inicial (hero) */
+h1 {
+  font:800 clamp(42px,6.2vw,76px)/1.04 Manrope,sans-serif;
+  letter-spacing:-.055em;
+  margin:22px 0 20px;
+  max-width:780px;
+}
+h1 em {
+  color:var(--orange);
+  font-style:normal;
+}
+.hero p {
+  font-size:18px;
+  line-height:1.7;
+  color:#e2e5e2;
+  max-width:580px;
+  margin-bottom:30px;
+}
+.hero-actions {
+  display:flex;
+  align-items:center;
+  gap:24px;
+  flex-wrap:wrap;
+}
+.text-link {
+  font-weight:700;
+  font-size:13px;
+  color:#fff;
+}
+.text-link span {
+  color:var(--orange);
+  font-size:18px;
+  margin-left:8px;
+}
+.hero-note {
+  position:absolute;
+  bottom:34px;
+  right:0;
+  color:#e5e8e6;
+  font-size:11px;
+  letter-spacing:.06em;
+  display:flex;
+  gap:9px;
+  align-items:center;
+}
+.hero-note:before {
+  content:"";
+  width:7px;
+  height:7px;
+  background:var(--orange);
+  border-radius:50%;
+}
+/* Faixa de destaques rápidos */
+.quick {
+  background:var(--orange);
+  padding:0;
+}
+.quick-grid {
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+}
+.quick-item {
+  padding:25px 28px;
+  border-right:1px solid rgba(23,27,29,.2);
+  display:flex;
+  align-items:center;
+  gap:15px;
+}
+.quick-item:first-child {
+  padding-left:0;
+}
+.quick-item:last-child {
+  border:0;
+}
+.quick-icon {
+  width:42px;
+  height:42px;
+  border:1px solid rgba(23,27,29,.35);
+  border-radius:50%;
+  display:grid;
+  place-items:center;
+  font-size:19px;
+}
+.quick-item strong {
+  display:block;
+  font:800 13px Manrope,sans-serif;
+}
+.quick-item small {
+  display:block;
+  font-size:11px;
+  margin-top:4px;
+  opacity:.75;
+}
+section {
+  scroll-margin-top:30px;
+}
+/* Seção de serviços */
+.services {
+  padding:112px 0 120px;
+}
+.section-head {
+  display:flex;
+  justify-content:space-between;
+  align-items:end;
+  gap:40px;
+  margin-bottom:43px;
+}
+.section-head h2 {
+  font:800 clamp(32px,4.5vw,48px)/1.1 Manrope,sans-serif;
+  letter-spacing:-.045em;
+  margin:14px 0 0;
+  max-width:560px;
+}
+.section-head p {
+  max-width:390px;
+  color:#687073;
+  line-height:1.7;
+  font-size:14px;
+  margin:0;
+}
+.service-grid {
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:15px;
+}
+.service {
+  background:#fff;
+  padding:26px 23px 28px;
+  min-height:230px;
+  border:1px solid #e4e3de;
+  position:relative;
+  transition:.2s;
+}
+.service:hover {
+  transform:translateY(-4px);
+  border-color:var(--orange);
+}
+.service-num {
+  font:700 11px Manrope,sans-serif;
+  color:#a4a8a5;
+  letter-spacing:.1em;
+}
+.service-mark {
+  font-size:25px;
+  margin:24px 0 14px;
+  color:var(--orange-2);
+}
+.service h3 {
+  font:800 17px Manrope,sans-serif;
+  margin-bottom:9px;
+}
+.service p {
+  font-size:12px;
+  line-height:1.65;
+  color:#707678;
+  margin:0;
+}
+.service:after {
+  content:"";
+  position:absolute;
+  bottom:0;
+  left:0;
+  width:44px;
+  height:3px;
+  background:var(--orange);
+}
+/* Galeria de imagens */
+.gallery {
+  padding:0 0 112px;
+}
+.gallery .section-head {
+  margin-bottom:28px;
+}
+.gallery-grid {
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:15px;
+}
+.gallery-card {
+  position:relative;
+  overflow:hidden;
+  aspect-ratio:4/3;
+  background:#252b2d;
+}
+.gallery-card img {
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  transition:transform .45s;
+}
+.gallery-card:hover img {
+  transform:scale(1.04);
+}
+.gallery-card:after {
+  content:"";
+  position:absolute;
+  inset:40% 0 0;
+  background:linear-gradient(transparent,rgba(14,18,19,.8));
+}
+.gallery-caption {
+  position:absolute;
+  z-index:1;
+  bottom:17px;
+  left:20px;
+  color:#fff;
+  font:700 13px Manrope,sans-serif;
+}
+.gallery-note {
+  font-size:10px;
+  color:#858b88;
+  letter-spacing:.05em;
+  margin-top:12px;
+}
+/* Frota de equipamentos */
+.fleet {
+  padding:0 0 112px;
+}
+.fleet-panel {
+  background:#fff;
+  padding:42px;
+  border:1px solid #e4e3de;
+}
+.fleet-panel h2 {
+  font:800 clamp(28px,4vw,40px)/1.1 Manrope,sans-serif;
+  letter-spacing:-.04em;
+  margin:12px 0;
+}
+.fleet-panel>p {
+  color:#687073;
+  font-size:14px;
+  line-height:1.7;
+  margin:0 0 25px;
+}
+.fleet-list {
+  display:flex;
+  flex-wrap:wrap;
+  gap:10px;
+}
+.fleet-list span {
+  background:#f3f1eb;
+  border:1px solid #e6e3db;
+  padding:11px 15px;
+  font:700 12px Manrope,sans-serif;
+}
+/* Informações de atendimento */
+.details {
+  background:#202629;
+  color:#fff;
+  padding:54px 0;
+}
+.details-grid {
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:35px;
+}
+.detail-label {
+  font-size:10px;
+  letter-spacing:.17em;
+  color:var(--orange);
+  font-weight:800;
+  text-transform:uppercase;
+  margin-bottom:12px;
+}
+.detail-value {
+  font:700 16px/1.6 Manrope,sans-serif;
+}
+.detail-value a:hover {
+  color:var(--orange);
+}
+.detail-sub {
+  font-size:12px;
+  color:#aeb6b4;
+  line-height:1.6;
+  margin-top:5px;
+}
+/* Sobre a empresa */
+.about {
+  background:var(--ink);
+  color:#fff;
+  padding:98px 0;
+}
+.about-grid {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:80px;
+  align-items:center;
+}
+.about h2 {
+  font:800 clamp(34px,4.3vw,49px)/1.12 Manrope,sans-serif;
+  letter-spacing:-.04em;
+  margin:15px 0 20px;
+}
+.about p {
+  color:#b7bdbb;
+  line-height:1.8;
+  font-size:14px;
+  max-width:520px;
+}
+.about-card {
+  border:1px solid #434a4b;
+  padding:32px 35px;
+  position:relative;
+  overflow:hidden;
+}
+.about-card:after {
+  content:"1990";
+  position:absolute;
+  right:-6px;
+  bottom:-54px;
+  color:rgba(255,255,255,.045);
+  font:800 130px Manrope,sans-serif;
+}
+.about-card strong {
+  display:block;
+  color:var(--orange);
+  font:800 58px/.95 Manrope,sans-serif;
+  letter-spacing:-.06em;
+}
+.about-card span {
+  display:block;
+  font:700 12px Manrope,sans-serif;
+  letter-spacing:.12em;
+  text-transform:uppercase;
+  margin:13px 0 17px;
+}
+.about-card p {
+  font-size:12px;
+  margin:0;
+  max-width:340px;
+}
+/* Chamada para contato */
+.contact {
+  padding:104px 0;
+  background:#e9e7e0;
+}
+.contact-box {
+  background:var(--orange);
+  padding:56px 62px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:35px;
+  position:relative;
+  overflow:hidden;
+}
+.contact-box:after {
+  content:"";
+  position:absolute;
+  width:300px;
+  height:300px;
+  border:1px solid rgba(23,27,29,.16);
+  border-radius:50%;
+  right:20%;
+  top:-180px;
+  box-shadow:0 0 0 25px rgba(23,27,29,.035),0 0 0 50px rgba(23,27,29,.025);
+}
+.contact-box h2 {
+  font:800 clamp(30px,4vw,44px)/1.12 Manrope,sans-serif;
+  letter-spacing:-.045em;
+  margin:0 0 12px;
+  max-width:560px;
+  position:relative;
+  z-index:1;
+}
+.contact-box p {
+  font-size:14px;
+  margin:0;
+  position:relative;
+  z-index:1;
+}
+.contact-box .button {
+  background:var(--ink);
+  color:#fff;
+  white-space:nowrap;
+  position:relative;
+  z-index:1;
+}
+.contact-box .button:hover {
+  background:#30383a;
+}
+/* Rodapé e botão flutuante do WhatsApp */
+footer {
+  background:var(--ink);
+  color:#fff;
+  padding:37px 0;
+}
+.footer-row {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:30px;
+}
+.footer-brand {
+  display:flex;
+  align-items:center;
+  gap:12px;
+}
+.footer-brand img {
+  width:54px;
+  height:45px;
+  object-fit:contain;
+  background:transparent;
+}
+.footer-brand strong {
+  font:800 13px Manrope,sans-serif;
+}
+.footer-brand small {
+  display:block;
+  color:#a8b0ae;
+  font-size:10px;
+  margin-top:4px;
+}
+.footer-info {
+  color:#bac0be;
+  font-size:11px;
+  text-align:right;
+  line-height:1.7;
+}
+.wa-float {
+  position:fixed;
+  bottom:22px;
+  right:22px;
+  width:56px;
+  height:56px;
+  border-radius:50%;
+  background:#22c36a;
+  color:#fff;
+  display:grid;
+  place-items:center;
+  font-size:25px;
+  box-shadow:0 8px 28px #0003;
+  z-index:8;
+}
+/* Ajustes responsivos para tablets (até 850px) */
+@media(max-width:850px) {
+  /* Cabeçalho e navegação */
+  .links {
+    display:none;
+  }
+  /* Seção inicial (hero) */
+  .hero {
+    min-height:670px;
+    height:88svh;
+    background-position:60% center;
+  }
+  /* Faixa de destaques rápidos */
+  .quick-item {
+    padding:20px 14px;
+  }
+  .quick-item:first-child {
+    padding-left:0;
+  }
+  /* Seção de serviços */
+  .service-grid {
+    grid-template-columns:repeat(2,1fr);
+  }
+  /* Galeria de imagens */
+  .gallery-grid {
+    grid-template-columns:repeat(2,1fr);
+  }
+  /* Sobre a empresa */
+  .about-grid {
+    gap:35px;
+  }
+  /* Chamada para contato */
+  .contact-box {
+    padding:45px 36px;
+  }
+  /* Informações de atendimento */
+  .details-grid {
+    grid-template-columns:1fr 1fr;
+  }
+}
+/* Ajustes responsivos para celulares (até 580px) */
+@media(max-width:580px) {
+  /* Estilos base e elementos comuns */
+  .container {
+    width:min(var(--max),calc(100% - 36px));
+  }
+  /* Cabeçalho e navegação */
+  .topbar {
+    height:70px;
+  }
+  .brand img {
+    width:54px;
+    height:48px;
+  }
+  .brand span {
+    font-size:14px;
+  }
+  .nav-cta {
+    font-size:11px;
+    padding:12px 13px;
+  }
+  /* Seção inicial (hero) */
+  .hero {
+    min-height:680px;
+    height:88svh;
+    background-position:64% center;
+  }
+  .hero:before {
+    background:linear-gradient(90deg,rgba(15,19,20,.88),rgba(15,19,20,.48)),linear-gradient(0deg,rgba(15,19,20,.4),transparent 50%);
+  }
+  .hero-content {
+    padding-top:65px;
+  }
+  h1 {
+    font-size:48px;
+  }
+  .hero p {
+    font-size:15px;
+  }
+  .hero-note {
+    bottom:20px;
+    left:0;
+    right:auto;
+  }
+  /* Faixa de destaques rápidos */
+  .quick-grid {
+    grid-template-columns:1fr;
+  }
+  .quick-item,.quick-item:first-child {
+    padding:15px 0;
+    border-right:0;
+    border-bottom:1px solid rgba(23,27,29,.2);
+  }
+  .quick-item:last-child {
+    border-bottom:0;
+  }
+  .quick-icon {
+    width:36px;
+    height:36px;
+  }
+  /* Seção de serviços */
+  .services {
+    padding:74px 0;
+  }
+  .section-head {
+    display:block;
+    margin-bottom:28px;
+  }
+  .section-head p {
+    margin-top:16px;
+  }
+  .service-grid {
+    gap:10px;
+  }
+  .service {
+    padding:20px 16px;
+    min-height:215px;
+  }
+  .service-mark {
+    margin:20px 0 12px;
+  }
+  .service h3 {
+    font-size:15px;
+  }
+  .service p {
+    font-size:11px;
+  }
+  /* Galeria de imagens */
+  .gallery {
+    padding-bottom:74px;
+  }
+  .gallery-grid {
+    grid-template-columns:1fr;
+    gap:10px;
+  }
+  .gallery-card {
+    aspect-ratio:16/10;
+  }
+  /* Frota de equipamentos */
+  .fleet {
+    padding-bottom:74px;
+  }
+  .fleet-panel {
+    padding:25px 20px;
+  }
+  .fleet-list {
+    gap:7px;
+  }
+  .fleet-list span {
+    padding:9px 11px;
+    font-size:11px;
+  }
+  /* Informações de atendimento */
+  .details {
+    padding:38px 0;
+  }
+  .details-grid {
+    grid-template-columns:1fr;
+    gap:25px;
+  }
+  /* Sobre a empresa */
+  .about {
+    padding:72px 0;
+  }
+  .about-grid {
+    grid-template-columns:1fr;
+    gap:28px;
+  }
+  .about-card {
+    padding:27px;
+  }
+  /* Chamada para contato */
+  .contact {
+    padding:65px 0;
+  }
+  .contact-box {
+    display:block;
+    padding:35px 25px;
+  }
+  .contact-box .button {
+    margin-top:25px;
+  }
+  /* Rodapé e botão flutuante do WhatsApp */
+  .footer-row {
+    align-items:flex-start;
+    flex-direction:column;
+  }
+  .footer-info {
+    text-align:left;
+  }
+  .wa-float {
+    width:50px;
+    height:50px;
+    right:15px;
+    bottom:15px;
+  }
+}
+
